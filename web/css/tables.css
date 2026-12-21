@@ -1,0 +1,123 @@
+/* Tables */
+.data-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+th {
+  padding: 13px 18px;
+  background: #f0f4f5;
+  border-bottom: 1px solid #dce4e7;
+  color: #496374;
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+td {
+  padding: 15px 18px;
+  border-bottom: 1px solid #eaf0f1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+tr:hover td {
+  background: #fafcfc;
+}
+td small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #62727b;
+  font-weight: 400;
+}
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.td-broker {
+  font-weight: 550;
+  white-space: nowrap;
+}
+.rating {
+  font-size: 12px;
+  padding: 3px 7px;
+  color: #466f5d;
+  background: #f0f5f2;
+  border: 1px solid #e0eae4;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  color: var(--green);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pdf-link .icon {
+  width: 13px;
+  height: 13px;
+}
+.pdf-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.report-title {
+  max-width: 580px;
+  font-size: 15px;
+  font-weight: 500;
+  word-break: keep-all;
+}
+.down {
+  color: var(--blue);
+}
+.forecast-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.forecast-filters select {
+  min-width: 125px;
+}
+.forecast-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+.footnote,
+.small-note {
+  font-size: 12px;
+  color: #62727b;
+  line-height: 1.8;
+}
+.footnote {
+  margin: 14px 0;
+}
+.small-note {
+  margin-top: 10px;
+}
+
+.data-wrap tr.selected-broker,
+.data-wrap tr.selected-broker td {
+  background: #e7f5f0;
+}
+.data-wrap tr.selected-broker {
+  scroll-margin-top: calc(var(--header-height) + 96px);
+  outline: none;
+}
+.selected-broker td:first-child {
+  box-shadow: inset 3px 0 var(--green);
+}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102632" />
+    <meta
+      name="description"
+      content="기업별 증권사 의견과 실적 전망을 비교하고, 인용된 리포트의 해당 페이지와 원문을 확인하세요."
+    />
+    <link rel="preload" href="/assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <title>리서치 데스크 · 월간 기업 리서치</title>
+    <link rel="icon" href="/assets/favicon.svg?v=20261216-reader2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/base.css?v=20261216-reader2" />
+    <link rel="stylesheet" href="/assets/css/report.css?v=20261216-reader2" />
+    <link rel="stylesheet" href="/assets/css/tables.css?v=20261216-reader2" />
+    <link rel="stylesheet" href="/assets/css/library.css?v=20261216-reader2" />
+    <link rel="stylesheet" href="/assets/css/responsive.css?v=20261216-reader2" />
+    <script src="/assets/js/shared.js?v=20261216-industry1" defer></script>
+    <script src="/assets/js/companies.js?v=20261216-reader2" defer></script>
+    <script src="/assets/js/forecasts.js?v=20261216-annual" defer></script>
+    <script src="/assets/js/report.js?v=20261216-industry1" defer></script>
+    <script src="/assets/js/library.js?v=20261216-reader2" defer></script>
+    <script src="/assets/js/search.js?v=20261216-reader2" defer></script>
+    <script src="/assets/js/app.js?v=20261216-industry1" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 이동</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="리서치 데스크 홈">
+        <img src="/assets/favicon.svg?v=20261216-reader2" width="32" height="32" alt="" />
+        리서치 데스크
+      </a>
+      <nav class="primary-nav" aria-label="주 메뉴">
+        <button data-view="research" class="active">기업 리서치</button
+        ><button data-view="library">리포트 보관함</button>
+        <button data-view="vector">원문 검색</button>
+      </nav>
+      <div class="header-tools">
+        <span class="edition">분석 월</span><label class="sr-only" for="month">분석 월</label
+        ><select id="month" aria-label="분석 월">
+          <option>불러오는 중</option></select
+        ><button
+          class="icon-button"
+          id="refresh"
+          aria-label="저장된 자료 새로고침"
+          title="저장된 자료 새로고침"
+        ></button>
+      </div>
+    </header>
+    <div id="research-view" class="workspace">
+      <aside class="sidebar" aria-label="기업 선택">
+        <button
+          id="company-picker-toggle"
+          class="company-picker-toggle"
+          aria-expanded="false"
+          aria-controls="company-picker-content"
+        >
+          <span>기업명·종목코드 검색<strong class="sr-only" id="selected-company-name">기업 선택</strong></span
+          ><span id="company-picker-label">기업 변경 <span aria-hidden="true">⌄</span></span>
+        </button>
+        <div id="company-picker-content" class="company-picker-content">
+          <div class="sidebar-top">
+            <div class="sidebar-heading">
+              <h2>기업 목록</h2>
+              <span id="list-count" class="count" role="status"></span>
+            </div>
+            <div class="search-box">
+              <span id="search-icon"></span
+              ><label for="company-search" class="sr-only">기업명 또는 종목코드 검색</label
+              ><input id="company-search" placeholder="기업명 또는 종목코드" autocomplete="off" /><button
+                id="clear-company-search"
+                class="search-clear"
+                aria-label="기업 검색어 지우기"
+                hidden
+              >
+                ✕</button
+              ><kbd aria-hidden="true">/</kbd>
+            </div>
+            <div class="coverage-filter" role="group" aria-label="기업 목록 범위">
+              <button data-coverage="all" aria-pressed="true">전체</button>
+              <button data-coverage="top10" aria-pressed="false">시총 상위 10</button>
+              <button data-coverage="saved" aria-pressed="false">관심</button>
+            </div>
+            <label for="sector" class="sr-only">업종</label
+            ><select id="sector">
+              <option value="">전체 업종</option>
+            </select>
+            <div class="list-controls">
+              <select id="company-sort" aria-label="기업 정렬">
+                <option value="default">기본 순</option>
+                <option value="reports">당월 리포트순</option>
+                <option value="name">기업명순</option></select
+              ><label><input type="checkbox" id="ready-only" /> 분석 있는 기업</label>
+            </div>
+            <button
+              class="text-button reset-company-filters"
+              id="reset-company-filters"
+              data-reset-companies
+              hidden
+            >
+              검색 조건 초기화
+            </button>
+          </div>
+          <div id="company-list" class="company-list" aria-label="기업 목록">
+            <div class="loading">기업 목록을 불러오는 중입니다.</div>
+          </div>
+          <div class="sidebar-bottom">
+            <span id="coverage-note">월간 기업 리서치</span><small id="saved-state"></small>
+          </div>
+        </div>
+      </aside>
+      <main id="main" tabindex="-1">
+        <div class="loading main-loading">저장된 리서치를 불러오는 중입니다.</div>
+      </main>
+    </div>
+    <section id="library-view" class="library" tabindex="-1" hidden aria-labelledby="library-title">
+      <div class="page-heading">
+        <div>
+          <div class="section-label">REPORT LIBRARY</div>
+          <h1 id="library-title">리포트 보관함</h1>
+          <p>기업명을 누르면 종합 분석이, 제목을 누르면 원문 PDF가 열립니다.</p>
+        </div>
+        <div class="library-totals">
+          <strong id="library-count" class="library-count" role="status"></strong
+          ><span id="library-date"></span>
+        </div>
+      </div>
+      <div class="library-filters">
+        <div class="search-box">
+          <span class="query-icon"></span
+          ><label class="sr-only" for="report-search">제목, 기업, 증권사 검색</label
+          ><input
+            id="report-search"
+            placeholder="제목, 기업명 또는 종목코드, 증권사"
+            maxlength="100"
+            autocomplete="off"
+          />
+        </div>
+        <select id="category" aria-label="리포트 유형">
+          <option value="all">전체 리포트</option>
+          <option value="company">기업 분석</option>
+          <option value="industry">산업 분석</option></select
+        ><select id="broker" aria-label="증권사">
+          <option value="">전체 증권사</option></select
+        ><button class="button" id="reset-library" hidden>필터 초기화</button>
+      </div>
+      <div id="library-results" aria-live="polite"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+    <section
+      id="vector-view"
+      class="library vector-library"
+      tabindex="-1"
+      hidden
+      aria-labelledby="vector-title"
+    >
+      <div class="page-heading">
+        <div>
+          <div class="section-label">RESEARCH EXPLORER</div>
+          <h1 id="vector-title">원문 검색</h1>
+          <p>검색 결과에서 앞뒤 문단과 인용한 PDF 페이지를 확인할 수 있습니다.</p>
+        </div>
+      </div>
+      <div id="vector-inventory" class="vector-inventory" role="status">
+        검색할 수 있는 리포트를 확인하고 있습니다.
+      </div>
+      <div id="vector-scope" class="vector-scope" hidden></div>
+      <form id="vector-form" class="vector-form" role="search" aria-label="저장된 리포트 원문 검색">
+        <fieldset class="search-modes">
+          <legend class="sr-only">검색 방식</legend>
+          <label><input type="radio" name="search-mode" value="semantic" checked /><span>의미 검색</span></label
+          ><label><input type="radio" name="search-mode" value="keyword" /><span>단어 검색</span></label>
+        </fieldset>
+        <div class="vector-query-row">
+          <div class="search-box">
+            <span class="query-icon"></span
+            ><label class="sr-only" for="vector-query">찾고 싶은 내용이나 단어</label
+            ><input
+              id="vector-query"
+              name="q"
+              placeholder="예: AI 서버 투자 확대로 수혜를 받는 기업"
+              maxlength="200"
+              autocomplete="off"
+              aria-describedby="vector-help"
+            />
+          </div>
+          <button type="submit" class="button primary">검색</button>
+        </div>
+        <button type="button" id="toggle-vector-filters" aria-controls="vector-filters" aria-expanded="false">
+          상세 필터
+        </button>
+        <div class="vector-filters" id="vector-filters">
+          <label
+            >기업<select id="vector-company" name="company">
+              <option value="">전체 기업</option>
+            </select></label
+          >
+          <label
+            >증권사<select id="vector-broker" name="broker">
+              <option value="">전체 증권사</option>
+            </select></label
+          >
+          <label
+            >분류<select id="vector-category" name="category">
+              <option value="all">전체 리포트</option>
+              <option value="company">기업 분석</option>
+              <option value="industry">산업 분석</option>
+            </select></label
+          >
+          <label>발행 시작일<input id="vector-start" type="date" name="start" /></label>
+          <label>발행 종료일<input id="vector-end" type="date" name="end" /></label>
+          <button type="button" class="text-button" data-vector-reset>초기화</button>
+        </div>
+        <p id="vector-help">
+          찾고 싶은 내용을 문장으로 입력하세요. 표현이 달라도 의미가 가까운 원문을 찾습니다.
+        </p>
+      </form>
+      <div id="vector-seed" class="vector-seed" hidden></div>
+      <div class="vector-results-heading">
+        <h2 id="vector-result-title">저장된 문단</h2>
+        <span id="vector-count" role="status"></span>
+      </div>
+      <p id="vector-result-note" class="vector-result-note" hidden></p>
+      <div id="vector-results" aria-busy="false" tabindex="-1"></div>
+      <div id="vector-pagination" class="pagination"></div>
+    </section>
+    <dialog id="source-dialog" aria-labelledby="source-title">
+      <div class="dialog-header">
+        <div>
+          <h2 id="source-title">분석 근거</h2>
+        </div>
+        <button class="icon-button" data-close-dialog aria-label="근거 창 닫기">✕</button>
+      </div>
+      <div id="source-content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="page-status" class="sr-only" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+[
+  {"id":"gpu_business","query":"GPUaaS Vera Rubin AI팩토리 투자와 매출 전망","company":"LG씨엔에스","expected_report":"naver_company_98692","expected_page":1},
+  {"id":"financial_system","query":"금융 차세대 시스템 DBO 클라우드 성장 사이클","company":"LG씨엔에스","expected_report":"naver_company_98692","expected_page":1},
+  {"id":"memory_cycle","query":"DRAM 모바일 1Q27 판가 급등과 NAND eSSD 공급부족","category":"industry","expected_report":"naver_industry_47470","expected_page":1}
+]

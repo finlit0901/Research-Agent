@@ -1,0 +1,22 @@
+[project]
+name = "financial-research-agent"
+version = "0.1.0"
+description = "Evidence-grounded Korean brokerage research workspace"
+requires-python = ">=3.11,<3.14"
+
+[tool.setuptools.packages.find]
+include = ["research*", "scripts*", "evaluation*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+extend-exclude = ["tmp", "data", "output", ".venv-studio"]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

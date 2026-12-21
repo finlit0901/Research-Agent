@@ -1,0 +1,10 @@
+{
+  "name": "research-desk-ui-tests",
+  "private": true,
+  "scripts": {
+    "test": "node frontend/navigation.cjs && node frontend/sectors.cjs && node frontend/semantic.cjs && node frontend/summary.cjs && node frontend/workflow.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "22.1.0"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "download_workers": 3,
+  "analysis_workers": 8,
+  "analysis_budget_usd": 15
+}

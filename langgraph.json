@@ -1,0 +1,9 @@
+{
+  "$schema": "https://langgra.ph/schema.json",
+  "dependencies": ["."],
+  "graphs": {
+    "research_pipeline": "research.workflows.pipeline:graph",
+    "research_monthly": "research.workflows.monthly:graph"
+  },
+  "env": ".env"
+}

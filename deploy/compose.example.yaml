@@ -1,0 +1,75 @@
+name: financial-research
+
+x-runtime: &runtime
+  image: financial-research:local
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+    network: host
+  network_mode: host
+  restart: unless-stopped
+  init: true
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "3"}
+
+services:
+  chroma:
+    <<: *runtime
+    command: [chroma, run, --path, /app/data/chroma, --host, 127.0.0.1, --port, "18000"]
+    volumes: ["../data/chroma:/app/data/chroma"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18000/api/v2/heartbeat', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 10
+      start_period: 30s
+
+  reader:
+    <<: *runtime
+    command: [uvicorn, "app:app", --host, 127.0.0.1, --port, "18501", --no-access-log]
+    env_file:
+      - path: ../.env.server
+        format: raw
+    environment:
+      DATA_DIR: /app/data
+      CHROMA_HOST: 127.0.0.1
+      CHROMA_PORT: "18000"
+      OPENAI_API_KEY: ""
+      # Enable query embeddings separately in .env.server.
+    volumes: ["../data:/app/data", "../output:/app/output", "../web:/app/web:ro"]
+    depends_on:
+      chroma: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18501/', timeout=5)"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
+
+  studio:
+    <<: *runtime
+    # Development/test Agent Server. This is deliberately opt-in, not a licensed production server.
+    profiles: [studio]
+    command: [python, -m, deploy.studio_launcher]
+    env_file:
+      - path: ../.env.server
+        format: raw
+    environment:
+      DATA_DIR: /app/data
+      CHROMA_HOST: 127.0.0.1
+      CHROMA_PORT: "18000"
+      RESEARCH_STUDIO_HOST: 127.0.0.1
+      RESEARCH_STUDIO_PORT: "12024"
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+    volumes: ["../data:/app/data", "../output:/app/output", "../.langgraph_api.server:/app/.langgraph_api"]
+    depends_on:
+      chroma: {condition: service_healthy}
+    stop_grace_period: 5m
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:12024/ok', timeout=5)"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
